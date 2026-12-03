@@ -1,7 +1,15 @@
 name: Infrastructure
 
 jobs:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Start infrastructure
-    - run: docker compose -f docker-compose.ci.yml up -d --wait
+  infrastructure:
+    name: Infrastructure Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+      - uses: actions/checkout@v4
+
+      - name: Start infrastructure
+      - run: docker compose -f docker-compose.ci.yml up -d --wait postgres
+      - if: always()
+        run: docker compose -f docker-compose.ci.yml down -v

@@ -10,4 +10,5 @@ jobs:
   CI:
     uses: ./.github/workflows/ci.yml
   Infrastructure:
+    needs: CI
     uses: ./.github/workflows/infrastructure.yml
