@@ -1,5 +1,8 @@
 name: Infrastructure
 
+on:
+  workflow_call:
+
 jobs:
   infrastructure:
     name: Infrastructure Tests
