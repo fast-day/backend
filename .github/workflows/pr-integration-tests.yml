@@ -5,6 +5,7 @@ on:
 
 jobs:
   integration_test:
+    name: Integration Test
     runs-on: ubuntu-latest
     env:
       NODE_ENV: dev
