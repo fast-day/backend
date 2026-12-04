@@ -1,0 +1,50 @@
+name: Security
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+job:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: corepack enable
+      - name: Yarn audit
+        run: yarn npm audit --environment production --severity high
+
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download Docker image
+        uses: actions/download-artifact@v7
+        with:
+          name: api-image
+        
+      - name: Load Docker image
+        run: docker load < api-image.tar.gz
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: api
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: 1

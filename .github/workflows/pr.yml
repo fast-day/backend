@@ -15,6 +15,9 @@ jobs:
   Build_Image:
     needs: CI
     uses: ./.github/workflows/pr-build.yml
+  Security:
+    needs: Build_Image
+    uses: ./.github/workflows/pr-security.yml
   Integration_Test:
     needs:
       - Infrastructure
