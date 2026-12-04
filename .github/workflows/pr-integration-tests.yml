@@ -13,7 +13,7 @@ jobs:
           name: api-image
       
       - name: Load Docker image
-        run: docker load -i api-image.tar
+        run: docker load < api-image.tar.gz
 
       - name: Run Integration tests
         env:
