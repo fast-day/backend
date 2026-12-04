@@ -43,6 +43,10 @@ jobs:
       - name: Check Backend
         run: curl --fail http://localhost:8080/v1/health
 
+      - name: Logs
+        if: failure()
+        run: docker compose -f docker-compose.ci logs backend
+
       - name: Cleanup
         if: always()
         run: docker compose -f docker-compose.ci.yml down -v
