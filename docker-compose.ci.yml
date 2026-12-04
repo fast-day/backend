@@ -8,6 +8,10 @@ services:
       POSTGRES_DB: test
     ports:
       - 5433:5432
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U test -d test -h 127.0.0.1 -p 5432"]
       interval: 5s
@@ -22,6 +26,10 @@ services:
       REDIS_PASSWORD: test
     ports:
       - 6379:6379
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a test ping | grep PONG"]
       interval: 5s
@@ -38,6 +46,10 @@ services:
     ports:
       - 9000:9000
       - 9001:9001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     healthcheck:
       test: ["CMD", "mc", "ready", "local"]
       interval: 5s
@@ -64,6 +76,10 @@ services:
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
     ports:
       - 8080:8080
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       postgres:
         condition: service_healthy

@@ -37,9 +37,9 @@ RUN apk add --no-cache openssl
 
 COPY --chown=node:node package.json ./
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY --from=build /app/db ./db
-COPY --from=build /app/assets/fonts ./assets/fonts
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/db ./db
+COPY --from=build --chown=node:node /app/assets/fonts ./assets/fonts
 
 USER node
 EXPOSE 8080
