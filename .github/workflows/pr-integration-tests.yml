@@ -45,7 +45,7 @@ jobs:
 
       - name: Logs
         if: failure()
-        run: docker compose -f docker-compose.ci logs backend
+        run: docker compose -f docker-compose.ci.yml logs backend
 
       - name: Cleanup
         if: always()
