@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 
-job:
+jobs:
   dependencies:
     runs-on: ubuntu-latest
     steps:
