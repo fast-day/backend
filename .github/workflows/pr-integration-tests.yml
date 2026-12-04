@@ -7,6 +7,8 @@ jobs:
   integration_test:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
+
       - name: Download Docker image
         uses: actions/download-artifact@v7
         with:
