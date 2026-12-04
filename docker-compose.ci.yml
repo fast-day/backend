@@ -29,7 +29,7 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    image: pgsty/silo:latest
     restart: no
     command: ["server", "/data", "--console-address", ":9001"]
     environment:

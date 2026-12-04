@@ -4,8 +4,7 @@ on:
   workflow_call:
 
 jobs:
-  postgres:
-    name: Infrastructure Test
+  Infrastructure Test:
     runs-on: ubuntu-latest
 
     steps:
