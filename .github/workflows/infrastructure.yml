@@ -4,7 +4,8 @@ on:
   workflow_call:
 
 jobs:
-  Infrastructure Test:
+  infrastructure_test:
+    name: Infrastructure Test
     runs-on: ubuntu-latest
 
     steps:
