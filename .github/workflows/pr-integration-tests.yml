@@ -1,0 +1,54 @@
+name: Integration Tests
+
+on:
+  workflow_call:
+
+jobs:
+  integration_test:
+    name: Integration Test
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: dev
+      DATABASE_URL: postgresql://test:test@postgres:5432/test?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_USER: default
+      REDIS_PASSWORD: test
+      REDIS_DB: 0
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_USER: test
+      MINIO_PASSWORD: 12345678
+      MAIL_FROM: "test <test@mail.test>"
+      YANDEX_POSTBOX_KEY_ID: 1234
+      YANDEX_POSTBOX_SECRET: 12324
+      ALLOWED_ORIGINS: none
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download Docker image
+        uses: actions/download-artifact@v7
+        with:
+          name: api-image
+      
+      - name: Load Docker image
+        run: docker load < api-image.tar.gz
+
+      - name: Run Integration tests
+        run: |
+          docker compose -f docker-compose.ci.yml up -d --wait postgres redis minio
+          docker compose -f docker-compose.ci.yml run --rm backend \
+            node_modules/.bin/prisma migrate deploy --schema=./db/schema.prisma
+          docker compose -f docker-compose.ci.yml up -d --wait backend
+
+      - name: Check Backend
+        run: curl --fail http://localhost:8080/v1/health
+
+      - name: Logs
+        if: failure()
+        run: docker compose -f docker-compose.ci.yml logs backend
+
+      - name: Cleanup
+        if: always()
+        run: docker compose -f docker-compose.ci.yml down -v

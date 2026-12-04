@@ -7,5 +7,33 @@ on:
       - main
 
 jobs:
-  CLI:
-    uses: ./.github/workflows/cli.yml
+  CI:
+    uses: ./.github/workflows/pr-ci.yml
+  Infrastructure:
+    needs: CI
+    uses: ./.github/workflows/pr-infrastructure.yml
+  Build:
+    needs: CI
+    uses: ./.github/workflows/pr-build.yml
+  Security:
+    needs: Build
+    uses: ./.github/workflows/pr-security.yml
+  Integration:
+    needs:
+      - Infrastructure
+      - Build
+    uses: ./.github/workflows/pr-integration-tests.yml
+  Success:
+    if: always()
+    needs:
+      - CI
+      - Infrastructure
+      - Build
+      - Integration
+    uses: ./.github/workflows/pr-success.yml
+    with:
+      ci_result: ${{ needs.CI.result }}
+      infrastructure_result: ${{ needs.Infrastructure.result }}
+      build_result: ${{ needs.Build.result }}
+      integration_result: ${{ needs.Integration.result }}
+

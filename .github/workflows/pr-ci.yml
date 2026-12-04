@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  workflow_call:
+    inputs:
+      run_linter:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Enable Corepack
+        run: |
+          npm install --global corepack
+          corepack enable
+
+      - name: Install deps
+        run: yarn install --immutable
+
+      - name: Linter
+        if: ${{ inputs.run_linter }}
+        run: yarn lint
+  
+  

@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Login
         uses: docker/login-action@v3
@@ -61,7 +61,7 @@ jobs:
 
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ vars.REP_OWNER }}/${{ vars.REPO }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -82,6 +82,8 @@ jobs:
             echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ vars.DOCKER_USER }} --password-stdin
 
             docker compose -f docker-compose.prod.yml pull backend
+            docker compose -f docker-compose.prod.yml exec -T postgres \
+              pg_dump -U <user> <db> | gzip > /backups/pre-deploy-$(date +%F-%H%M).sql.gz
             docker compose -f docker-compose.prod.yml stop backend
             docker compose -f docker-compose.prod.yml rm -f backend
             docker compose -f docker-compose.prod.yml up -d

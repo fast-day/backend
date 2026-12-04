@@ -1,0 +1,25 @@
+name: Infrastructure
+
+on:
+  workflow_call:
+
+jobs:
+  infrastructure_test:
+    name: Infrastructure Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Start Infrastructure services
+        run: docker compose -f docker-compose.ci.yml up -d --wait postgres redis minio
+      
+      - name: Check MinIO API
+        run: curl --fail http://localhost:9000/minio/health/ready
+
+      - name: Check MinIO Console
+        run: curl --fail http://localhost:9001/
+
+      - name: Cleanup
+        if: always()
+        run: docker compose -f docker-compose.ci.yml down -v

@@ -1,0 +1,12 @@
+# booking
+services:
+  booking:
+    container_name: booking
+    image: xaletch/fastday-booking:latest
+    restart: unless-stopped
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
