@@ -8,13 +8,13 @@ on:
 
 jobs:
   CI:
-    uses: ./.github/workflows/pr/ci.yml
+    uses: ./.github/workflows/pr-ci.yml
   Infrastructure:
     needs: CI
-    uses: ./.github/workflows/pr/infrastructure.ci.yml
+    uses: ./.github/workflows/pr-infrastructure.yml
   Build_Image:
     needs: Infrastructure
-    uses: ./.github/workflows/pr/build.ci.yml
+    uses: ./.github/workflows/pr-build.yml
   Integration_Test:
     needs: Build_Image
-    uses: ./.github/workflows/pr/integration_tests.ci.yml
+    uses: ./.github/workflows/pr-integration-tests.yml
