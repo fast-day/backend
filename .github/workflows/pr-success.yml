@@ -2,17 +2,23 @@ name: CI Success
 
 on:
   workflow_call:
+    inputs:
+      ci_result:
+        required: true
+        type: string
+      infrastructure_result:
+        required: true
+        type: string
+      build_result:
+        required: true
+        type: string
+      integration_result:
+        required: true
+        type: string
 
 jobs:
   ci_success:
     name: CI Success
-    if: always()
-    needs:
-      - CI
-      - Infrastructure
-      - Build_Image
-      - Integration_Test
-
     runs-on: ubuntu-latest
 
     steps:

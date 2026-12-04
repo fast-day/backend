@@ -21,5 +21,16 @@ jobs:
       - Build_Image
     uses: ./.github/workflows/pr-integration-tests.yml
   CI_Success:
+    if: always()
+    needs:
+      - CI
+      - Infrastructure
+      - Build_Image
+      - Integration_Test
     uses: ./.github/workflows/pr-success.yml
+    with:
+      ci_result: ${{ needs.CI.result }}
+      infrastructure_result: ${{ needs.Infrastructure.result }}
+      build_result: ${{ needs.Build_Image.result }}
+      integration_result: ${{ needs.Integration_Test.result }}
 
