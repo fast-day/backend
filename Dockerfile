@@ -33,8 +33,7 @@ ENV NODE_ENV=${NODE_ENV}
 
 WORKDIR /app
 
-RUN apk add --no-cache openssl && apk upgrade --no-cache \
- && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+RUN apk add --no-cache openssl
 
 COPY --chown=node:node package.json ./
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
