@@ -14,10 +14,7 @@ jobs:
     uses: ./.github/workflows/pr/infrastructure.ci.yml
   Build_Image:
     needs: Infrastructure
-    uses: ./.github/workflows/pr/infrastructure.ci.yml
-  Build_Image:
-    needs: Infrastructure
     uses: ./.github/workflows/pr/build.ci.yml
   Integration_Test:
-    needs: Infrastructure
+    needs: Build_Image
     uses: ./.github/workflows/pr/integration_tests.ci.yml
