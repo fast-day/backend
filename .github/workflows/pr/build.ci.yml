@@ -1,0 +1,21 @@
+name: Build Image
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build image
+        run: docker build -t api .
+
+      - name: Save image
+        run: docker save api -0 api-image.tar
+      
+      - name: Upload image
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-image
+          path: api-image.tar
+          retention-days: 1

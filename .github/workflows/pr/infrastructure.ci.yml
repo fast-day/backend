@@ -7,7 +7,6 @@ jobs:
   infrastructure_test:
     name: Infrastructure Test
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v5

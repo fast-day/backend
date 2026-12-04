@@ -2,8 +2,6 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
-RUN corepack enable
-
 RUN apk add --no-cache openssl && corepack enable
 
 COPY package.json yarn.lock .yarnrc.yml ./
@@ -46,4 +44,4 @@ COPY --from=build /app/assets/fonts ./assets/fonts
 USER node
 EXPOSE 8080
 
-CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy --schema=./db/schema.prisma && exec node dist/src/main.js"]
+CMD ["node dist/src/main.js"]
