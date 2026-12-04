@@ -20,16 +20,23 @@ jobs:
   ci_success:
     name: CI Success
     runs-on: ubuntu-latest
-
     steps:
       - name: Check CI results
+        env:
+          CI_RESULT: ${{ inputs.ci_result }}
+          INFRA_RESULT: ${{ inputs.infrastructure_result }}
+          BUILD_RESULT: ${{ inputs.build_result }}
+          INTEGRATION_RESULT: ${{ inputs.integration_result }}
         run: |
-          if [[ "${{ needs.CI.result }}" != "success" ||
-                "${{ needs.Infrastructure.result }}" != "success" ||
-                "${{ needs.Build_Image.result }}" != "success" ||
-                "${{ needs.Integration_Test.result }}" != "success" ]]; then
+          if [[ 
+                "$CI_RESULT" != "success" ||
+                "$INFRA_RESULT" != "success" ||
+                "$BUILD_RESULT" != "success" ||
+                "$INTEGRATION_RESULT" != "success"
+              ]]; then
             echo "CI failed!"
             exit 1
           fi
 
           echo "All CI jobs passed!"
+
