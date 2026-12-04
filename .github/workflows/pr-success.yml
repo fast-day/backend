@@ -1,0 +1,29 @@
+name: CI Success
+
+on:
+  workflow_call:
+
+jobs:
+  ci_success:
+    name: CI Success
+    if: always()
+    needs:
+      - CI
+      - Infrastructure
+      - Build_Image
+      - Integration_Test
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check CI results
+        run: |
+          if [[ "${{ needs.CI.result }}" != "success" ||
+                "${{ needs.Infrastructure.result }}" != "success" ||
+                "${{ needs.Build_Image.result }}" != "success" ||
+                "${{ needs.Integration_Test.result }}" != "success" ]]; then
+            echo "CI failed!"
+            exit 1
+          fi
+
+          echo "All CI jobs passed!"

@@ -6,6 +6,23 @@ on:
 jobs:
   integration_test:
     runs-on: ubuntu-latest
+    env:
+      NODE_ENV: dev
+      DATABASE_URL: postgresql://test:test@postgres:5432/test?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_USER: default
+      REDIS_PASSWORD: test
+      REDIS_DB: 0
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_USER: test
+      MINIO_PASSWORD: 12345678
+      MAIL_FROM: "test <test@mail.test>"
+      YANDEX_POSTBOX_KEY_ID: 1234
+      YANDEX_POSTBOX_SECRET: 12324
+      ALLOWED_ORIGINS: none
+
     steps:
       - uses: actions/checkout@v5
 
@@ -18,22 +35,6 @@ jobs:
         run: docker load < api-image.tar.gz
 
       - name: Run Integration tests
-        env:
-          NODE_ENV: dev
-          DATABASE_URL: postgresql://test:test@postgres:5432/test?schema=public
-          REDIS_HOST: redis
-          REDIS_PORT: 6379
-          REDIS_USER: default
-          REDIS_PASSWORD: test
-          REDIS_DB: 0
-          MINIO_ENDPOINT: minio
-          MINIO_PORT: 9000
-          MINIO_USER: test
-          MINIO_PASSWORD: 12345678
-          MAIL_FROM: "test <test@mail.test>"
-          YANDEX_POSTBOX_KEY_ID: 1234
-          YANDEX_POSTBOX_SECRET: 12324
-          ALLOWED_ORIGINS: none
         run: |
           docker compose -f docker-compose.ci.yml up -d --wait postgres redis minio
           docker compose -f docker-compose.ci.yml run --rm backend \

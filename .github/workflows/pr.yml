@@ -20,3 +20,6 @@ jobs:
       - Infrastructure
       - Build_Image
     uses: ./.github/workflows/pr-integration-tests.yml
+  CI_Success:
+    uses: ./.github/workflows/pr-success.yml
+
