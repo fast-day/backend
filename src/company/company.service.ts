@@ -4,21 +4,21 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { UserService } from "src/user/user.service";
+import { PrismaService } from "@/prisma/prisma.service";
+import { UserService } from "@/user/user.service";
 import { CreateCompanyDto } from "./dto/create.dto";
-import { LocationService } from "src/location/location.service";
+import { LocationService } from "@/location/location.service";
 import { slugify } from "transliteration";
-import { BufferedFile } from "src/minio/file.model";
-import { MinioService } from "src/minio/minio.service";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { BufferedFile } from "@/minio/file.model";
+import { MinioService } from "@/minio/minio.service";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import { UpdateCompanyDto } from "./dto/update.dto";
 import { Prisma } from "@prisma/client";
 import { customAlphabet } from "nanoid";
-import { toGenitive } from "src/shared/utils/petrovich.util";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { WIDGET_URL } from "src/shared/constant/site.constant";
-import { QrService } from "src/qr/qr.service";
+import { toGenitive } from "@/shared/utils/petrovich.util";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { WIDGET_URL } from "@/shared/constant/site.constant";
+import { QrService } from "@/qr/qr.service";
 
 @Injectable()
 export class CompanyService {

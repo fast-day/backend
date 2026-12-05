@@ -19,13 +19,13 @@ import {
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
 import { TransactionsService } from "./transactions.service";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import { GetTransactionsDto } from "./dto/get-transactions.dto";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { CreateTransactionDto } from "./dto/create-transaction.dto";
 
 @ApiTags("Транзакции")

@@ -1,9 +1,9 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+import { PrismaService } from "@/prisma/prisma.service";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { BookingDtoService } from "../dto/booking-base.dto";
 import { BookingCreateServiceDto } from "../dto/booking-create.dto";
-import { combineDateAndTime } from "src/shared/utils/combine-date-and-time.util";
+import { combineDateAndTime } from "@/shared/utils/combine-date-and-time.util";
 
 @Injectable()
 export class BookingValidationService {

@@ -15,16 +15,16 @@ import {
   UseInterceptors,
 } from "@nestjs/common";
 import { ServicesService } from "./services.service";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
 import {
   ServiceCreateDto,
   ServiceCreateResponseDto,
   ServicesDto,
 } from "./dto/service.dto";
-import { Scopes } from "src/access/decorator/scopes.decorator";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -36,12 +36,12 @@ import {
   ServiceCategoriesDto,
   ServiceCategoryDto,
 } from "./dto/service-category.dto";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { Authorization } from "src/auth/decorators/auth.decorator";
-import { UploadAvatarDto } from "src/shared/dto/file-uploaddto";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { Authorization } from "@/auth/decorators/auth.decorator";
+import { UploadAvatarDto } from "@/shared/dto/file-uploaddto";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { BufferedFile } from "src/minio/file.model";
+import { BufferedFile } from "@/minio/file.model";
 import { GetServicesDto } from "./dto/get-services.dto";
 
 @ApiTags("Услуги")

@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
@@ -120,6 +120,12 @@ const ROLE_PRESETS: Record<string, string[]> = {
   employee: employeePermissions,
 };
 
+const TRANSACTION_CATEGORIES: Prisma.TransactionCategoryCreateManyInput[] = [
+  { name: "Возврат", mark: "red", type: "system", icon: "undo" },
+  { name: "Доход", mark: "green", type: "system", icon: "coin" },
+  { name: "Доход от услуги", mark: "green", type: "system", icon: "coin" },
+];
+
 const main = async () => {
   try {
     console.log("🌱 Starting database seeding...");
@@ -203,6 +209,31 @@ const main = async () => {
       } else {
         console.log(`ℹ️ No new permissions for role "${role.name}"`);
       }
+    }
+
+    const existTransactionCategories =
+      await prisma.transactionCategory.findMany({
+        where: { companyId: null },
+        select: { name: true, type: true },
+      });
+
+    const existTransactionKeys = new Set(
+      existTransactionCategories.map((c) => `${c.name}:${c.type}`),
+    );
+
+    const newTransactionCategories = TRANSACTION_CATEGORIES.filter(
+      (c) => !existTransactionKeys.has(`${c.name}:${c.type}`),
+    );
+
+    if (newTransactionCategories.length > 0) {
+      await prisma.transactionCategory.createMany({
+        data: newTransactionCategories,
+      });
+      console.log(
+        `✅ Added ${newTransactionCategories.length} transaction categories`,
+      );
+    } else {
+      console.log(`ℹ️ No new transaction categories to add`);
     }
 
     console.log("🚀 Database seeding completed successfully!");

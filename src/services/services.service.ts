@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { ServiceCreateDto } from "./dto/service.dto";
 import { IServices } from "./types/service.type";
 import { ServiceCategoryDto } from "./dto/service-category.dto";
@@ -7,15 +7,15 @@ import { AddedUsersDto } from "./dto/added-users.dto";
 import { AddedLocationsDto } from "./dto/added-locations.dto";
 import { ServiceUpdateDto } from "./dto/service-update.dto";
 import { slugify } from "transliteration";
-import { BufferedFile } from "src/minio/file.model";
-import { MinioService } from "src/minio/minio.service";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { BufferedFile } from "@/minio/file.model";
+import { MinioService } from "@/minio/minio.service";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import { GetServicesDto } from "./dto/get-services.dto";
 import { Prisma } from "@prisma/client";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 
 @Injectable()
 export class ServicesService {

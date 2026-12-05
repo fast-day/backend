@@ -2,8 +2,8 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { BookingStatus } from "@prisma/client";
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { ImageUrls } from "src/shared/utils/build-url";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { ImageUrls } from "@/shared/utils/build-url";
 
 interface IBookingWithRelationService {
   booking_service_id: string;

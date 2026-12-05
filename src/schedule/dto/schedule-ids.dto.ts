@@ -8,7 +8,7 @@ export class ScheduleIdsDto {
     required: true,
   })
   @IsString()
-  user_id: string;
+  user_id!: string;
 
   @ApiProperty({
     example: 1,
@@ -16,5 +16,5 @@ export class ScheduleIdsDto {
     required: true,
   })
   @IsNumber()
-  schedule_id: number;
+  schedule_id!: number;
 }

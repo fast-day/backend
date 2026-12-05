@@ -1,27 +1,27 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { DraftOrderDto } from "./dto/order-create.dto";
 import { Prisma } from "@prisma/client";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 import { GetOrdersDto, OrderSortOrder } from "./dto/get-orders.dto";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import {
   formatBookingTime,
   formatDateInTimezone,
-} from "src/bookings/utils/format-time.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
-import { getBookingTimeRange } from "src/bookings/utils/time-range.util";
+} from "@/bookings/utils/format-time.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
+import { getBookingTimeRange } from "@/bookings/utils/time-range.util";
 import { OrderPaidDto } from "./dto/order-paid.dto";
-import { generateTag } from "src/shared/utils/generate-tag.util";
-import { getNextSequence } from "src/shared/utils/get-next-sequence.util";
+import { generateTag } from "@/shared/utils/generate-tag.util";
+import { getNextSequence } from "@/shared/utils/get-next-sequence.util";
 import { IBookingWithOrder, IDraftOrderParams } from "./types/draft-order.type";
 import { CalculatePriceDto } from "./dto/calculate-price.dto";
-import { InvoicesService } from "src/invoices/invoices.service";
-import { BookingsService } from "src/bookings/bookings.service";
+import { InvoicesService } from "@/invoices/invoices.service";
+import { BookingsService } from "@/bookings/bookings.service";
 
 @Injectable()
 export class OrdersService {

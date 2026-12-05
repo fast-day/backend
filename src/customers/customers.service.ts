@@ -1,28 +1,28 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { CustomerCompanyDto } from "./dto/customer-company.dto";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 import { Prisma } from "@prisma/client";
-import { normalizePhone } from "src/shared/utils/phone";
+import { normalizePhone } from "@/shared/utils/phone";
 import { CustomerSortOrder, GetCustomersDto } from "./dto/get-customers.dto";
-import { getFullName } from "src/shared/utils/get-full-name.util";
+import { getFullName } from "@/shared/utils/get-full-name.util";
 import {
   formatBookingTime,
   formatDateInTimezone,
-} from "src/bookings/utils/format-time.util";
-import { getBookingTimeRange } from "src/bookings/utils/time-range.util";
+} from "@/bookings/utils/format-time.util";
+import { getBookingTimeRange } from "@/bookings/utils/time-range.util";
 import {
   BookingSortOrder,
   GetBookingsDto,
-} from "src/bookings/dto/get-bookings.dto";
-import { getDayRange } from "src/bookings/utils/day-range.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+} from "@/bookings/dto/get-bookings.dto";
+import { getDayRange } from "@/bookings/utils/day-range.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { CustomerChecksService } from "./customer-checks.service";
-import { getCustomerDisplayName } from "src/shared/utils/get-customer-display-name.util";
+import { getCustomerDisplayName } from "@/shared/utils/get-customer-display-name.util";
 
 @Injectable()
 export class CustomersService {

@@ -1,12 +1,12 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { GetCustomerDocumentsQueryDto } from "./dto/get-customer-documents-query.dto";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
-import { buildImageUrls } from "src/shared/utils/build-url";
-import { getFullName } from "src/shared/utils/get-full-name.util";
+} from "@/shared/common/pagination/pagination";
+import { buildImageUrls } from "@/shared/utils/build-url";
+import { getFullName } from "@/shared/utils/get-full-name.util";
 import { CustomerUpdateDocumentDto } from "./dto/customer-update-document.dto";
 import { Prisma } from "@prisma/client";
 

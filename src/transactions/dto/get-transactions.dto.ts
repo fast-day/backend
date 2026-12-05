@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { TRANSACTION_TYPE } from "@prisma/client";
 import { IsDateString, IsEnum, IsOptional, IsString } from "class-validator";
-import { GetQueryDto } from "src/shared/dto/query.dto";
+import { GetQueryDto } from "@/shared/dto/query.dto";
 
 export class GetTransactionsDto extends GetQueryDto {
   @ApiProperty({

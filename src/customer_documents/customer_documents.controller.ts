@@ -14,9 +14,9 @@ import {
 import { CustomerDocumentsService } from "./customer_documents.service";
 import { ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { GetCustomerDocumentsQueryDto } from "./dto/get-customer-documents-query.dto";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
 import { CustomerUpdateDocumentDto } from "./dto/customer-update-document.dto";
 
 @ApiTags("Документы клиента")

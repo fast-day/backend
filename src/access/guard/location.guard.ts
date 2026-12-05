@@ -6,8 +6,8 @@ import {
   Injectable,
 } from "@nestjs/common";
 import { AccessService } from "../access.service";
-import { UserService } from "src/user/user.service";
-import { UserPrivate } from "src/user/types/user.type";
+import { UserService } from "@/user/user.service";
+import { UserPrivate } from "@/user/types/user.type";
 
 @Injectable()
 export class LocationGuard implements CanActivate {

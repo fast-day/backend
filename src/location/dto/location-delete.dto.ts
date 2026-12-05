@@ -9,14 +9,14 @@ class LocationDto {
   })
   @IsUUID()
   @IsString()
-  id: string;
+  id!: string;
 
   @ApiProperty({
     example: "Яндекс",
     description: "Название локации",
   })
   @IsString()
-  name: string;
+  name!: string;
 }
 
 export class LocationDeleteDto {
@@ -25,7 +25,7 @@ export class LocationDeleteDto {
     description: "Сообщение",
   })
   @IsString()
-  message: string;
+  message!: string;
 
   @ApiProperty({
     example: {
@@ -35,5 +35,5 @@ export class LocationDeleteDto {
   })
   @ValidateNested()
   @Type(() => LocationDto)
-  location: LocationDto;
+  location!: LocationDto;
 }

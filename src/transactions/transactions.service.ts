@@ -1,18 +1,18 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { GetTransactionsDto } from "./dto/get-transactions.dto";
 import { Prisma } from "@prisma/client";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 import { CreateTransactionDto } from "./dto/create-transaction.dto";
-import { getNextSequence } from "src/shared/utils/get-next-sequence.util";
+import { getNextSequence } from "@/shared/utils/get-next-sequence.util";
 import {
   formatBookingTime,
   formatDateInTimezone,
-} from "src/bookings/utils/format-time.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+} from "@/bookings/utils/format-time.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { fromZonedTime } from "date-fns-tz";
 
 @Injectable()

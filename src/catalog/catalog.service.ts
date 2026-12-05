@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { buildFileUrl } from "src/shared/utils/build-url";
-import { getFullName } from "src/shared/utils/get-full-name.util";
+import { PrismaService } from "@/prisma/prisma.service";
+import { buildFileUrl } from "@/shared/utils/build-url";
+import { getFullName } from "@/shared/utils/get-full-name.util";
 
 @Injectable()
 export class CatalogService {

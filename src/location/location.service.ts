@@ -5,22 +5,22 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { LocationDto } from "./dto/location.dto";
-import { AddressService } from "src/address/address.service";
+import { AddressService } from "@/address/address.service";
 import { LocationUpdateDto } from "./dto/location-update.dto";
 import { Prisma } from "@prisma/client";
 import { ILocationUser } from "./types/location-user.type";
-import { BufferedFile } from "src/minio/file.model";
-import { MinioService } from "src/minio/minio.service";
+import { BufferedFile } from "@/minio/file.model";
+import { MinioService } from "@/minio/minio.service";
 import { LocationActivateDto } from "./dto/location-activate.dto";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import { GetLocationsDto } from "./dto/get-locations.dto";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
-import { normalizePhone } from "src/shared/utils/phone";
+} from "@/shared/common/pagination/pagination";
+import { normalizePhone } from "@/shared/utils/phone";
 
 @Injectable()
 export class LocationService {

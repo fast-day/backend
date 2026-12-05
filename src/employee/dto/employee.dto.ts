@@ -10,7 +10,7 @@ import {
   IsString,
   IsUUID,
 } from "class-validator";
-import { RoleIds } from "src/role/types/role.type";
+import { RoleIds } from "@/role/types/role.type";
 
 export class EmployeeDto {
   @ApiProperty({

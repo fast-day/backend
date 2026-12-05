@@ -14,13 +14,13 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { BookingsService } from "./bookings.service";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import { BookingCreateDto } from "./dto/booking-create.dto";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LocationGuard } from "src/access/guard/location.guard";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LocationGuard } from "@/access/guard/location.guard";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -30,9 +30,9 @@ import {
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
 import { BookingStatusDto } from "./dto/booking-status.dto";
-import { AuthCustomerGuard } from "src/customers/guard/auth.guard";
-import { AuthorizedCustomer } from "src/customers/decorators/authorized.decorator";
-import { ICustomer } from "src/customers/types/customer.type";
+import { AuthCustomerGuard } from "@/customers/guard/auth.guard";
+import { AuthorizedCustomer } from "@/customers/decorators/authorized.decorator";
+import { ICustomer } from "@/customers/types/customer.type";
 import {
   BookingListResponseDto,
   BookingResponseDto,
@@ -40,11 +40,11 @@ import {
   CreateBookingResponseDto,
   SuccessResponseDto,
 } from "./dto/booking-response.dto";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { GetBookingsDto, GetCalendarBookingsDto } from "./dto/get-bookings.dto";
 import { BookingCustomerResponseDto } from "./dto/booking-customer-response.dto";
 import { GetCustomerBookingsDto } from "./dto/get-customer-bookings.dto";
-import { buildIcs } from "src/shared/utils/build-links.util";
+import { buildIcs } from "@/shared/utils/build-links.util";
 
 @ApiTags("Бронирование")
 @Controller()

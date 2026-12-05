@@ -7,7 +7,7 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { SCOPE_KEY } from "../decorator/scopes.decorator";
-import { UserPrivate } from "src/user/types/user.type";
+import { UserPrivate } from "@/user/types/user.type";
 
 @Injectable()
 export class ScopeGuard implements CanActivate {

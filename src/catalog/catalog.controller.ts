@@ -12,7 +12,7 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { SuccessResponseDto } from "src/bookings/dto/booking-response.dto";
+import { SuccessResponseDto } from "@/bookings/dto/booking-response.dto";
 
 @ApiTags("Каталог")
 @Controller("catalog")

@@ -1,8 +1,8 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { MarkEnum, ServiceType } from "@prisma/client";
 import { IsEnum, IsOptional, IsString } from "class-validator";
-import { PriceSortOrder } from "src/shared/constant/price.enum";
-import { GetQueryDto } from "src/shared/dto/query.dto";
+import { PriceSortOrder } from "@/shared/constant/price.enum";
+import { GetQueryDto } from "@/shared/dto/query.dto";
 
 export class GetServicesDto extends GetQueryDto {
   @ApiProperty({ required: false })

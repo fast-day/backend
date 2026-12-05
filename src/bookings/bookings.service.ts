@@ -1,36 +1,36 @@
 import { HttpException, HttpStatus, Injectable, Logger } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { BookingCreateDto } from "./dto/booking-create.dto";
 import { BookingStatusDto } from "./dto/booking-status.dto";
 import { Prisma } from "@prisma/client";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { buildImageUrls } from "@/shared/utils/build-url";
 import { generateBookingTag } from "./utils/generate-tag";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 import {
   BookingSortOrder,
   GetBookingsDto,
   GetCalendarBookingsDto,
 } from "./dto/get-bookings.dto";
-import { normalizePhone } from "src/shared/utils/phone";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { calcEndTimeDate } from "src/shared/utils/calc-end-time.util";
+import { normalizePhone } from "@/shared/utils/phone";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { calcEndTimeDate } from "@/shared/utils/calc-end-time.util";
 import { getDayRange } from "./utils/day-range.util";
 import { getBookingTimeRange } from "./utils/time-range.util";
 import {
   formatDateInTimezone,
   formatBookingTime,
 } from "./utils/format-time.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { fromZonedTime } from "date-fns-tz";
 import { GetCustomerBookingsDto } from "./dto/get-customer-bookings.dto";
 import { UpdateBookingServicesDto } from "./dto/booking-update-service.dto";
 import { BookingValidationService } from "./validation/booking-validation.service";
-import { formatIntervalTime } from "src/shared/utils/format-time.util";
-import { MailService } from "src/mail/mail.service";
-import { buildCalendarLinks } from "src/shared/utils/build-links.util";
+import { formatIntervalTime } from "@/shared/utils/format-time.util";
+import { MailService } from "@/mail/mail.service";
+import { buildCalendarLinks } from "@/shared/utils/build-links.util";
 
 @Injectable()
 export class BookingsService {

@@ -8,7 +8,7 @@ import {
   IsString,
   IsUUID,
 } from "class-validator";
-import { UpdateAddressDto } from "src/address/dto/update.dto";
+import { UpdateAddressDto } from "@/address/dto/update.dto";
 
 export class LocationUpdateDto extends UpdateAddressDto {
   @ApiProperty({

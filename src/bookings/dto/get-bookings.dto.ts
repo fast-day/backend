@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { BookingStatus } from "@prisma/client";
 import { IsDateString, IsEnum, IsOptional, IsString } from "class-validator";
-import { GetQueryDto } from "src/shared/dto/query.dto";
+import { GetQueryDto } from "@/shared/dto/query.dto";
 import { BookingSortOrder } from "./get-customer-bookings.dto";
 
 export class GetBookingsDto extends GetQueryDto {

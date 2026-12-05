@@ -1,15 +1,15 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import {
   BulkDayOffDto,
   BulkScheduleDto,
   ScheduleDto,
   ScheduleSlotDto,
 } from "./dto/schedule.dto";
-import { getFullName } from "src/shared/utils/get-full-name.util";
+import { getFullName } from "@/shared/utils/get-full-name.util";
 import { fromZonedTime } from "date-fns-tz";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
-import { formatIntervalTime } from "src/shared/utils/format-time.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
+import { formatIntervalTime } from "@/shared/utils/format-time.util";
 import { eachDayOfInterval } from "date-fns/eachDayOfInterval";
 import { format } from "date-fns/format";
 import { Prisma } from "@prisma/client";

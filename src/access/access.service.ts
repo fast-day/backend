@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { UserPrivate } from "src/user/types/user.type";
+import { PrismaService } from "@/prisma/prisma.service";
+import { UserPrivate } from "@/user/types/user.type";
 
 @Injectable()
 export class AccessService {

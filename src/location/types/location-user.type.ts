@@ -1,4 +1,4 @@
-import { IUserStatus } from "src/shared/types/user-status.type";
+import { IUserStatus } from "@/shared/types/user-status.type";
 
 export type ILocationUserProfile = {
   id: string;

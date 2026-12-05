@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { OrderStatus } from "@prisma/client";
 import { IsEnum, IsOptional } from "class-validator";
-import { GetQueryDto } from "src/shared/dto/query.dto";
+import { GetQueryDto } from "@/shared/dto/query.dto";
 
 export enum OrderSortOrder {
   NEWEST = "newest",

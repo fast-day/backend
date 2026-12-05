@@ -1,9 +1,9 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { MinioService } from "src/minio/minio.service";
+import { MinioService } from "@/minio/minio.service";
 import * as QRCode from "qrcode";
 import { createHash } from "crypto";
 import { Response } from "express";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 
 @Injectable()
 export class QrService {

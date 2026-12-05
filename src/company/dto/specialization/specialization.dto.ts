@@ -3,18 +3,18 @@ import { IsArray, IsNumber, IsString } from "class-validator";
 
 export class SpecializationDto {
   @IsString()
-  name: string;
+  name!: string;
 
   @IsString()
-  description: string;
+  description!: string;
 
   // @IsUrl({ protocols: ["http"], require_protocol: true })
   @IsString()
-  icon: string;
+  icon!: string;
 
   @IsArray()
   @IsString({ each: true })
-  industryNames: string[];
+  industryNames!: string[];
 }
 
 export class SpecializationResponseDto {
@@ -23,21 +23,21 @@ export class SpecializationResponseDto {
     description: "Specialization ID",
   })
   @IsNumber()
-  id: number;
+  id!: number;
 
   @ApiProperty({
     example: "Красота",
     description: "Название специализации",
   })
   @IsString()
-  name: string;
+  name!: string;
 
   @ApiProperty({
     example: "Маникюр, Депиляция и др.",
     description: "Описание специализации - указываются индустрии через запятую",
   })
   @IsString()
-  description: string;
+  description!: string;
 
   @ApiProperty({
     example:
@@ -45,7 +45,7 @@ export class SpecializationResponseDto {
     description: "svg иконка",
   })
   @IsString()
-  icon: string;
+  icon!: string;
 }
 
 export class IndustryDto {
@@ -54,12 +54,12 @@ export class IndustryDto {
     description: "Industry ID",
   })
   @IsNumber()
-  id: number;
+  id!: number;
 
   @ApiProperty({
     example: "Красота",
     description: "Название индустрии",
   })
   @IsString()
-  name: string;
+  name!: string;
 }

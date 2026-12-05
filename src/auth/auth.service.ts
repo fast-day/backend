@@ -1,12 +1,12 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { UserService } from "src/user/user.service";
+import { UserService } from "@/user/user.service";
 import { TokenService } from "./token/token.service";
 import { JwtService } from "@nestjs/jwt";
 import { RegisterDto } from "./dto/register.dto";
 import { JwtPayload } from "./jwt.payload";
 import { LoginDto } from "./dto/login.dto";
 import { AuthResponseDto } from "./dto/auth-response.dto";
-import { SettingsService } from "src/settings/settings.service";
+import { SettingsService } from "@/settings/settings.service";
 
 @Injectable()
 export class AuthService {

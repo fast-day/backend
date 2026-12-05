@@ -3,11 +3,11 @@ import { IsString } from "class-validator";
 
 export class RefreshDto {
   @IsString()
-  refresh_token: string;
+  refresh_token!: string;
   @IsString()
-  old_token: string;
+  old_token!: string;
   @IsString()
-  ipAddress: string;
+  ipAddress!: string;
 }
 
 export class RefreshRequestDto {
@@ -17,12 +17,12 @@ export class RefreshRequestDto {
     description: "refresh token",
   })
   @IsString()
-  refresh_token: string;
+  refresh_token!: string;
   @ApiProperty({
     example: "eyJhbGciOiJIUzI1NiIsInR5cCI6...",
     required: true,
     description: "old access token",
   })
   @IsString()
-  old_token: string;
+  old_token!: string;
 }

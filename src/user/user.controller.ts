@@ -12,10 +12,10 @@ import {
   UseInterceptors,
 } from "@nestjs/common";
 import { UserService } from "./user.service";
-import { Authorization } from "src/auth/decorators/auth.decorator";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
+import { Authorization } from "@/auth/decorators/auth.decorator";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { BufferedFile } from "src/minio/file.model";
+import { BufferedFile } from "@/minio/file.model";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -28,14 +28,14 @@ import {
   ConflictDto,
   NotFoundDto,
   UnAuthorizedDto,
-} from "src/shared/dto/errors.dto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { UploadAvatarDto } from "src/shared/dto/file-uploaddto";
+} from "@/shared/dto/errors.dto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { UploadAvatarDto } from "@/shared/dto/file-uploaddto";
 import { UserDetailDto } from "./dto/user.dto";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import { LoadUserGuard } from "./guard/user.guard";
 import { ChangePasswordDto } from "./dto/change-password.dto";
 
