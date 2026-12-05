@@ -34,10 +34,11 @@ docker compose -f docker-compose.demo.yml up --build
 | СЕРВИС | URL |
 | :--- | :--- |
 | API-дока | http://localhost:8080/docs |
+| Postman | https://www.postman.com/crm222-3709/workspace/backend-demo-api |
 | PostgreSQL | `localhost:5433` |
 | Redis | `localhost:6379` |
 | MinIO | http://localhost:9001 |
-
+*PS. Доку в Postman не описывал. Если хочешь протестить ручки, велком.*
 
 ### Подключение к PostgreSQL, Redis и MinIO
 
