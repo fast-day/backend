@@ -13,6 +13,7 @@
     "paths": {
       "@/*": ["./src/*"],
     },
+    "types": ["node"],
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
