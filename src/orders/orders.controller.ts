@@ -19,14 +19,14 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { LocationGuard } from "src/access/guard/location.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { LocationGuard } from "@/access/guard/location.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import { GetOrdersDto } from "./dto/get-orders.dto";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { CompanyGuard } from "src/access/guard/company.guard";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { CompanyGuard } from "@/access/guard/company.guard";
 import { OrderPaidDto } from "./dto/order-paid.dto";
 import { DraftOrderDto } from "./dto/order-create.dto";
 import { CalculatePriceDto } from "./dto/calculate-price.dto";

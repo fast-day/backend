@@ -8,7 +8,7 @@ export class LocationActivateDto {
     description: "boolean",
   })
   @IsBoolean()
-  active: boolean;
+  active!: boolean;
 }
 
 class LocationResponse {
@@ -18,7 +18,7 @@ class LocationResponse {
   })
   @IsUUID()
   @IsString()
-  id: string;
+  id!: string;
 }
 
 export class LocationActivateResponseDto {
@@ -27,7 +27,7 @@ export class LocationActivateResponseDto {
     description: "Сообщение",
   })
   @IsString()
-  message: string;
+  message!: string;
 
   @ApiProperty({
     example: {
@@ -36,5 +36,5 @@ export class LocationActivateResponseDto {
   })
   @ValidateNested()
   @Type(() => LocationActivateDto)
-  location: LocationResponse;
+  location!: LocationResponse;
 }

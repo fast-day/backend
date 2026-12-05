@@ -17,8 +17,8 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { AuthCustomerGuard } from "./guard/auth.guard";
 import { AuthorizationCustomer } from "./decorators/auth.decorator";
 import { AuthorizedCustomer } from "./decorators/authorized.decorator";

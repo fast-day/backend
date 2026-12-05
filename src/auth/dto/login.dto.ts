@@ -10,11 +10,11 @@ export class LoginDto {
   @IsString()
   @IsEmail()
   @IsNotEmpty({ message: "Обязательное поле" })
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: "12345678", required: true, description: "Пароль" })
   @IsString()
   @MinLength(8, { message: "Пароль должен быть не меньше 8 символов" })
   @IsNotEmpty({ message: "Введите пароль" })
-  password: string;
+  password!: string;
 }

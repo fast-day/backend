@@ -19,12 +19,12 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { TransactionCategoriesService } from "./transaction-categories.service";
 import {
   TransactionCategoryDto,

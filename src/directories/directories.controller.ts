@@ -9,23 +9,23 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { DirectoriesService } from "./directories.service";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import {
   ApiBearerAuth,
   ApiOperation,
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { DirectoryEmployee } from "./dto/employee.dto";
 import { DirectoryLocation } from "./dto/location.dto";
 import { DirectoryService } from "./dto/service.dto";
-import { AuthorizationCustomer } from "src/customers/decorators/auth.decorator";
-// import { LocationGuard } from "src/access/guard/location.guard";
+import { AuthorizationCustomer } from "@/customers/decorators/auth.decorator";
+// import { LocationGuard } from "@/access/guard/location.guard";
 
 @ApiTags("Директории")
 @Controller("directory")

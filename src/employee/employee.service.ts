@@ -6,16 +6,16 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import * as bcrypt from "bcrypt";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { InviteDto } from "./dto/invite.dto";
 import { EmployeeDto } from "./dto/employee.dto";
-import { LocationService } from "src/location/location.service";
+import { LocationService } from "@/location/location.service";
 import { generateInviteToken } from "./utils/generate-invite-token.util";
 import { RegisterEmployeeDto } from "./dto/register.dto";
 import { JwtService } from "@nestjs/jwt";
-import { TokenService } from "src/auth/token/token.service";
-import { JwtPayload } from "src/auth/jwt.payload";
-import { RoleService } from "src/role/role.service";
+import { TokenService } from "@/auth/token/token.service";
+import { JwtPayload } from "@/auth/jwt.payload";
+import { RoleService } from "@/role/role.service";
 import { CheckInviteDto } from "./dto/check-invite.dto";
 import { EmployeeUpdateDto } from "./dto/employee-update.dto";
 import { EmployeeDeleteResponse } from "./types/delete.type";
@@ -26,19 +26,19 @@ import { EmployeeFirst } from "./types/employee.type";
 import { EmployeeBlockedDto } from "./dto/blocked.dto";
 import { SuccessResponse } from "./types/success.type";
 import { InviteAction, Prisma, UserStatus } from "@prisma/client";
-import { buildImageUrls } from "src/shared/utils/build-url";
-import { MailService } from "src/mail/mail.service";
-import { SettingsService } from "src/settings/settings.service";
+import { buildImageUrls } from "@/shared/utils/build-url";
+import { MailService } from "@/mail/mail.service";
+import { SettingsService } from "@/settings/settings.service";
 import { ChangePasswordDto } from "./dto/change-password.dto";
 import {
   buildPaginatedResponse,
   getPaginationParams,
   PaginationQuery,
-} from "src/shared/common/pagination/pagination";
-import { normalizePhone } from "src/shared/utils/phone";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { ScheduleService } from "src/schedule/schedule.service";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+} from "@/shared/common/pagination/pagination";
+import { normalizePhone } from "@/shared/utils/phone";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { ScheduleService } from "@/schedule/schedule.service";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 
 @Injectable()
 export class EmployeeService {

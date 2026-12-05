@@ -1,5 +1,5 @@
 import { MarkEnum, ServiceType } from "@prisma/client";
-import { ImageUrls } from "src/shared/utils/build-url";
+import { ImageUrls } from "@/shared/utils/build-url";
 
 export type ServiceDate = {
   days: string[];

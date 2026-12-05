@@ -9,10 +9,10 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { AuthService } from "./auth.service";
-import { Ip } from "src/shared/decorators/ip.decorator";
+import { Ip } from "@/shared/decorators/ip.decorator";
 import { RefreshRequestDto } from "./dto/refresh.dto";
 import { Response } from "express";
-import { IS_DEV_ENV, SAME_SITE } from "src/shared/utils/is-dev";
+import { IS_DEV_ENV, SAME_SITE } from "@/shared/utils/is-dev";
 import { RegisterDto } from "./dto/register.dto";
 import { LoginDto } from "./dto/login.dto";
 import {
@@ -24,10 +24,10 @@ import {
 } from "@nestjs/swagger/dist/decorators";
 import { AuthGuard } from "./guard/auth.guard";
 import { AuthResponseDto } from "./dto/auth-response.dto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
 import { LogoutDto } from "./dto/logout.dto";
-import { LoadUserGuard } from "src/user/guard/user.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
 import { Authorized } from "./decorators/authorized.decorator";
 
 @ApiTags("Авторизация")

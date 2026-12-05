@@ -1,11 +1,11 @@
 import { Module } from "@nestjs/common";
 import { CustomersService } from "./customers.service";
 import { CustomersController } from "./customers.controller";
-import { RedisModule } from "src/redis/redis.module";
+import { RedisModule } from "@/redis/redis.module";
 import { JwtModule } from "@nestjs/jwt";
 import { CustomerTokenService } from "./token/token.service";
 import { JwtCustomerStrategy } from "./strategies/jwt.strategy";
-import { SmsModule } from "src/sms/sms.module";
+import { SmsModule } from "@/sms/sms.module";
 import { CustomerChecksService } from "./customer-checks.service";
 import { CustomersAppController } from "./customers-app.controller";
 import { CustomersAppService } from "./customers-app.service";

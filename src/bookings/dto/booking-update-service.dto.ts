@@ -1,6 +1,6 @@
 import { Type } from "class-transformer";
 import { IsArray, ValidateNested } from "class-validator";
-import { BookingServiceOverrideDto } from "src/orders/dto/calculate-price.dto";
+import { BookingServiceOverrideDto } from "@/orders/dto/calculate-price.dto";
 
 export class UpdateBookingServicesDto {
   @IsArray()

@@ -18,12 +18,12 @@ import {
   EmployeeDto,
   InviteEmployeeConflict,
 } from "./dto/employee.dto";
-import { Ip } from "src/shared/decorators/ip.decorator";
+import { Ip } from "@/shared/decorators/ip.decorator";
 import { RegisterEmployeeDto } from "./dto/register.dto";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -31,13 +31,13 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { LocationGuard } from "src/access/guard/location.guard";
+import { LocationGuard } from "@/access/guard/location.guard";
 import {
   CheckInviteDto,
   CheckInviteResponseDto,
   CheckInviteResponseErrorDto,
 } from "./dto/check-invite.dto";
-import { CompanyGuard } from "src/access/guard/company.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
 import {
   EmployeeUpdateDto,
   EmployeeUpdateResponseDto,
@@ -46,10 +46,10 @@ import {
   EmployeeBlockedDto,
   EmployeeBlockedResponseDto,
 } from "./dto/blocked.dto";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { AuthResponseDto } from "src/auth/dto/auth-response.dto";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { AuthResponseDto } from "@/auth/dto/auth-response.dto";
 import { LocationEmployeesDto } from "./dto/location-employees.dto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
 import { ChangePasswordDto } from "./dto/change-password.dto";
 import { GetEmployeesDto } from "./dto/get-employees.dto";
 

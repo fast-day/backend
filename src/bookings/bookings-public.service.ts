@@ -1,18 +1,18 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { GetPublicBookingDto } from "./dto/public/employee-query.dto";
-import { buildImageUrls } from "src/shared/utils/build-url";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+import { buildImageUrls } from "@/shared/utils/build-url";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { WidgetBookingCreateDto } from "./dto/public/booking-create.dto";
 import { BookingsService } from "./bookings.service";
-import { CustomerChecksService } from "src/customers/customer-checks.service";
+import { CustomerChecksService } from "@/customers/customer-checks.service";
 import { BookingCreateDto } from "./dto/booking-create.dto";
 import { GetSlotsDto } from "./dto/public/slot-query.dto";
 import { format, fromZonedTime } from "date-fns-tz";
 import { addDays } from "date-fns/addDays";
-import { formatIntervalTime } from "src/shared/utils/format-time.util";
-import { minutesToUtcDate } from "src/directories/utils/format-minutes.util";
+import { formatIntervalTime } from "@/shared/utils/format-time.util";
+import { minutesToUtcDate } from "@/directories/utils/format-minutes.util";
 import {
   formatBookingTime,
   formatDateInTimezone,

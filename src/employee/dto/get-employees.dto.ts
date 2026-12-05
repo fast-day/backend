@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { UserStatus } from "@prisma/client";
 import { IsEnum, IsOptional, IsString } from "class-validator";
-import { GetQueryDto } from "src/shared/dto/query.dto";
+import { GetQueryDto } from "@/shared/dto/query.dto";
 
 export class GetEmployeesDto extends GetQueryDto {
   @ApiProperty({ required: false })

@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { normalizePhone } from "src/shared/utils/phone";
+import { PrismaService } from "@/prisma/prisma.service";
+import { normalizePhone } from "@/shared/utils/phone";
 
 @Injectable()
 export class CustomerChecksService {

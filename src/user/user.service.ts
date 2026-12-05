@@ -6,17 +6,17 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import * as bcrypt from "bcrypt";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { UserCreateDto } from "./dto/user.dto";
 import { IUser, UserPrivate } from "./types/user.type";
 import { UserStatus } from "@prisma/client";
-import { BufferedFile } from "src/minio/file.model";
-import { MinioService } from "src/minio/minio.service";
-import { buildFileUrl, buildImageUrls } from "src/shared/utils/build-url";
+import { BufferedFile } from "@/minio/file.model";
+import { MinioService } from "@/minio/minio.service";
+import { buildFileUrl, buildImageUrls } from "@/shared/utils/build-url";
 import { ChangePasswordDto } from "./dto/change-password.dto";
-import { normalizePhone } from "src/shared/utils/phone";
-import { getFullName } from "src/shared/utils/get-full-name.util";
-import { WIDGET_URL } from "src/shared/constant/site.constant";
+import { normalizePhone } from "@/shared/utils/phone";
+import { getFullName } from "@/shared/utils/get-full-name.util";
+import { WIDGET_URL } from "@/shared/constant/site.constant";
 
 @Injectable()
 export class UserService {

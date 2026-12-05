@@ -13,10 +13,10 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
 import { UpdatePagesDto } from "./dto/page.dto";
 
 @ApiTags("Настройки системы")

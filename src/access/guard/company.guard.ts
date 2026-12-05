@@ -6,7 +6,7 @@ import {
   Injectable,
 } from "@nestjs/common";
 import { AccessService } from "../access.service";
-import { UserPrivate } from "src/user/types/user.type";
+import { UserPrivate } from "@/user/types/user.type";
 
 @Injectable()
 export class CompanyGuard implements CanActivate {

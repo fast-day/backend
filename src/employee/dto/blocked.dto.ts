@@ -8,7 +8,7 @@ export class EmployeeBlockedDto {
     description: "Заблокирован",
   })
   @IsBoolean()
-  is_banned: boolean;
+  is_banned!: boolean;
 }
 
 export class EmployeeBlockedResponseDto {
@@ -17,5 +17,5 @@ export class EmployeeBlockedResponseDto {
     description: "Статус",
   })
   @IsBoolean()
-  success: boolean;
+  success!: boolean;
 }

@@ -12,15 +12,15 @@ import {
   Version,
 } from "@nestjs/common";
 import { CustomersService } from "./customers.service";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
 import {
   CustomerCompanyDto,
   CustomerCompanyResponseDto,
 } from "./dto/customer-company.dto";
-import { Scopes } from "src/access/decorator/scopes.decorator";
-import { AuthGuard } from "src/auth/guard/auth.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -29,11 +29,11 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { LocationGuard } from "src/access/guard/location.guard";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { LocationGuard } from "@/access/guard/location.guard";
 import { GetCustomersDto } from "./dto/get-customers.dto";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
-import { GetBookingsDto } from "src/bookings/dto/get-bookings.dto";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
+import { GetBookingsDto } from "@/bookings/dto/get-bookings.dto";
 
 @ApiTags("Клиенты")
 @Controller()

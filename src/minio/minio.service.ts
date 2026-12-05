@@ -14,7 +14,7 @@ import { MIME } from "./constant/mime.constant";
 import { pipeline } from "stream/promises";
 import sharp from "sharp";
 import convert from "heic-convert";
-import { SIZES } from "src/shared/constant/image-size.constant";
+import { SIZES } from "@/shared/constant/image-size.constant";
 import { BUCKETS } from "./constant/bucket.constant";
 
 export type ImageSize = keyof typeof SIZES;

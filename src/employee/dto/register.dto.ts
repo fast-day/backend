@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger/dist/decorators";
 import { IsOptional, IsString } from "class-validator";
-import { RegisterDto } from "src/auth/dto/register.dto";
+import { RegisterDto } from "@/auth/dto/register.dto";
 
 export class RegisterEmployeeDto extends RegisterDto {
   @ApiProperty({
@@ -10,7 +10,7 @@ export class RegisterEmployeeDto extends RegisterDto {
     description: "token",
   })
   @IsString()
-  token: string;
+  token!: string;
 
   @IsString()
   @IsOptional()

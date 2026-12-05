@@ -2,11 +2,11 @@ import { IsNumber, IsString } from "class-validator";
 
 export class InviteDto {
   @IsString()
-  email: string;
+  email!: string;
 
   @IsString()
-  location_id: string;
+  location_id!: string;
 
   @IsNumber()
-  role: number;
+  role!: number;
 }

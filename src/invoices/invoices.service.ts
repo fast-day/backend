@@ -1,17 +1,17 @@
 import { HttpException, HttpStatus, Injectable, Logger } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
-import { MinioService } from "src/minio/minio.service";
-import { PrismaService } from "src/prisma/prisma.service";
+import { MinioService } from "@/minio/minio.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { ICreateInvoiceParams } from "./types/create-invoice.type";
 import { generateInvoicePdf } from "./utils/invoice-pdf.util";
 import { Response } from "express";
-import { formatDateInTimezone } from "src/bookings/utils/format-time.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+import { formatDateInTimezone } from "@/bookings/utils/format-time.util";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 import { GetInvoicesDto } from "./dto/get-invoices.dto";
 import {
   buildPaginatedResponse,
   getPaginationParams,
-} from "src/shared/common/pagination/pagination";
+} from "@/shared/common/pagination/pagination";
 
 @Injectable()
 export class InvoicesService {

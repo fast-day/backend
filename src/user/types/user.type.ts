@@ -1,5 +1,5 @@
 import { CURRENCY, UserStatus } from "@prisma/client";
-import { IRole } from "src/role/types/role.type";
+import { IRole } from "@/role/types/role.type";
 
 export type IUser = {
   id: string;

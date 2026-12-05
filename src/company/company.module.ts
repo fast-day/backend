@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { CompanyService } from "./company.service";
 import { CompanyController } from "./company.controller";
-import { UserModule } from "src/user/user.module";
-import { LocationModule } from "src/location/location.module";
+import { UserModule } from "@/user/user.module";
+import { LocationModule } from "@/location/location.module";
 import { SpecializationService } from "./specialization.service";
-import { QrModule } from "src/qr/qr.module";
+import { QrModule } from "@/qr/qr.module";
 
 @Module({
   imports: [UserModule, LocationModule, QrModule],

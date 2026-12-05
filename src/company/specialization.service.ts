@@ -3,9 +3,9 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { SpecializationDto } from "./dto/specialization/specialization.dto";
-import { buildImageUrls } from "src/shared/utils/build-url";
+import { buildImageUrls } from "@/shared/utils/build-url";
 
 @Injectable()
 export class SpecializationService {

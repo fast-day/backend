@@ -14,11 +14,11 @@ import {
   ApiParam,
   ApiResponse,
 } from "@nestjs/swagger";
-import { UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
+import { UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
 import { Response } from "express";
-import { AuthGuard } from "src/auth/guard/auth.guard";
+import { AuthGuard } from "@/auth/guard/auth.guard";
 
 @Controller("qr")
 export class QrController {

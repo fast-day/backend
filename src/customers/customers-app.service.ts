@@ -1,13 +1,13 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
+import { PrismaService } from "@/prisma/prisma.service";
 import { SendCodeDto } from "./dto/send-code.dto";
-import { RedisService } from "src/redis/redis.service";
+import { RedisService } from "@/redis/redis.service";
 import { VerifyCodeDto } from "./dto/verify.dto";
 import { CustomerJwtPayload } from "./types/jwt.payload";
 import { CustomerTokenService } from "./token/token.service";
 import { JwtService } from "@nestjs/jwt";
-import { buildImageUrls } from "src/shared/utils/build-url";
-import { normalizePhone } from "src/shared/utils/phone";
+import { buildImageUrls } from "@/shared/utils/build-url";
+import { normalizePhone } from "@/shared/utils/phone";
 
 @Injectable()
 export class CustomersAppService {

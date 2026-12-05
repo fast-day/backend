@@ -14,8 +14,8 @@ import {
 } from "@nestjs/common";
 import { CompanyService } from "./company.service";
 import { CreateCompanyDto } from "./dto/create.dto";
-import { Authorization } from "src/auth/decorators/auth.decorator";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
+import { Authorization } from "@/auth/decorators/auth.decorator";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
 import { SpecializationService } from "./specialization.service";
 import { FileInterceptor } from "@nestjs/platform-express";
 import {
@@ -23,10 +23,10 @@ import {
   SpecializationDto,
   SpecializationResponseDto,
 } from "./dto/specialization/specialization.dto";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Scopes } from "src/access/decorator/scopes.decorator";
-import { AuthGuard } from "src/auth/guard/auth.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Scopes } from "@/access/decorator/scopes.decorator";
+import { AuthGuard } from "@/auth/guard/auth.guard";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -35,13 +35,13 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { UploadAvatarDto } from "src/shared/dto/file-uploaddto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { BufferedFile } from "src/minio/file.model";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { UploadAvatarDto } from "@/shared/dto/file-uploaddto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { BufferedFile } from "@/minio/file.model";
 import { UpdateCompanyDto } from "./dto/update.dto";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { MeDto } from "src/user/dto/me.dto";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { MeDto } from "@/user/dto/me.dto";
 
 @ApiTags("Компании")
 @Controller("company")

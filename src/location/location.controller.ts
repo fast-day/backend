@@ -16,13 +16,13 @@ import {
 import { LocationService } from "./location.service";
 import { LocationDto } from "./dto/location.dto";
 import { LocationUpdateDto } from "./dto/location-update.dto";
-import { LocationGuard } from "src/access/guard/location.guard";
-import { AuthGuard } from "src/auth/guard/auth.guard";
-import { CompanyGuard } from "src/access/guard/company.guard";
-import { LoadUserGuard } from "src/user/guard/user.guard";
-import { ScopeGuard } from "src/access/guard/scope.guard";
-import { Authorized } from "src/auth/decorators/authorized.decorator";
-import { Scopes } from "src/access/decorator/scopes.decorator";
+import { LocationGuard } from "@/access/guard/location.guard";
+import { AuthGuard } from "@/auth/guard/auth.guard";
+import { CompanyGuard } from "@/access/guard/company.guard";
+import { LoadUserGuard } from "@/user/guard/user.guard";
+import { ScopeGuard } from "@/access/guard/scope.guard";
+import { Authorized } from "@/auth/decorators/authorized.decorator";
+import { Scopes } from "@/access/decorator/scopes.decorator";
 import {
   ApiBearerAuth,
   ApiBody,
@@ -31,14 +31,14 @@ import {
   ApiTags,
 } from "@nestjs/swagger/dist/decorators";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { BufferedFile } from "src/minio/file.model";
-import { NotFoundDto, UnAuthorizedDto } from "src/shared/dto/errors.dto";
-import { CreateLocationResponseDto } from "src/address/dto/create.dto";
+import { BufferedFile } from "@/minio/file.model";
+import { NotFoundDto, UnAuthorizedDto } from "@/shared/dto/errors.dto";
+import { CreateLocationResponseDto } from "@/address/dto/create.dto";
 import { LocationsDto } from "./dto/locations.dto";
 import { LocationFirstDto } from "./dto/location-first.dto";
 // import { LocationDeleteDto } from "./dto/location-delete.dto";
-import { GlobalSuccessDto } from "src/shared/dto/global.dto";
-import { UploadAvatarDto } from "src/shared/dto/file-uploaddto";
+import { GlobalSuccessDto } from "@/shared/dto/global.dto";
+import { UploadAvatarDto } from "@/shared/dto/file-uploaddto";
 import { LocationUsersDto } from "./dto/location-users.dto";
 import { LocationUserDto } from "./dto/location-user.dto";
 import {

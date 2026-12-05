@@ -1,10 +1,10 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
-import { PrismaService } from "src/prisma/prisma.service";
-import { buildImageUrls } from "src/shared/utils/build-url";
-import { formatIntervalTime } from "src/shared/utils/format-time.util";
-import { getFullName } from "src/shared/utils/get-full-name.util";
+import { PrismaService } from "@/prisma/prisma.service";
+import { buildImageUrls } from "@/shared/utils/build-url";
+import { formatIntervalTime } from "@/shared/utils/format-time.util";
+import { getFullName } from "@/shared/utils/get-full-name.util";
 import { minutesToUtcDate } from "./utils/format-minutes.util";
-import { DEFAULT_TIMEZONE } from "src/shared/constant/timezone.constant";
+import { DEFAULT_TIMEZONE } from "@/shared/constant/timezone.constant";
 
 @Injectable()
 export class DirectoriesService {

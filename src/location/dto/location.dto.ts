@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
 import { IsArray, IsOptional, IsPhoneNumber, IsString } from "class-validator";
-import { CreateAddressDto } from "src/address/dto/create.dto";
+import { CreateAddressDto } from "@/address/dto/create.dto";
 
 export class LocationDto extends CreateAddressDto {
   @ApiProperty({

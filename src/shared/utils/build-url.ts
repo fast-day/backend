@@ -1,4 +1,4 @@
-import { ImageSize } from "src/minio/minio.service";
+import { ImageSize } from "@/minio/minio.service";
 import { STORAGE_URL } from "../constant/storage-url.constant";
 import { SIZES } from "../constant/image-size.constant";
 
