@@ -38,6 +38,7 @@ docker compose -f docker-compose.demo.yml up --build
 | PostgreSQL | `localhost:5433` |
 | Redis | `localhost:6379` |
 | MinIO | http://localhost:9001 |
+
 *PS. Доку в Postman не описывал. Если хочешь протестить ручки, велком.*
 
 ### Подключение к PostgreSQL, Redis и MinIO
@@ -78,3 +79,5 @@ docker compose -f docker-compose.demo.yml down -v
 ```
 
 > Это демо-сборка. Все порты открыты наружу, пароли дефолтные. Проверяй, смотри и пиши если че найдешь)
+
+*Захочешь поковырять фронт: [инуструкция как запустить фронт](https://github.com/fast-day/crm)*
